@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+</head>
+<body>
+    <header>
+        <h1>Productos</h1>
+        {% include 'layouts/header.html' %}
+    </header>
+    <main>
+        <button>Crear Producto</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>NOMBRE</th>
+                    <th>CATEGORÍA</th>
+                    <th>PROVEEDOR</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Producto A</td>
+                    <td>Categoría 1</td>
+                    <td>Proveedor X</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <footer>
+        <h2>Stock en Almacenes</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ALMACÉN</th>
+                    <th>STOCK</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Almacén A</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>Almacén B</td>
+                    <td>30</td>
+                </tr>
+            </tbody>
+        </table>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Stock Movement</h1>
+        {% include 'layouts/header.html' %}
+    </header>
+    <main>
+        <button>Create Stock Movement</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>FECHA</th>
+                    <th>ORIGEN</th>
+                    <th>DESTINO</th>
+                    <th>TYPE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>25/02/2024</td>
+                    <td>ALMCEN A</td>
+                    <td>ALMACEN B</td>
+                    <td>INGRESO</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <footer>
+        <h2>Detalles del Movimiento</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>PRODUCTO</th>
+                    <th>CANTIDAD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Producto A</td>
+                    <td>10</td>
+                </tr>
+            </tbody>
+        </table>
+    </footer>
+</body>
+</html>
