@@ -1,2 +1,5 @@
-from .generic_service import GenericService
 from .product_service import ProductService
+from .category_service import CategoryService
+from .supplier_service import SupplierService
+from .stockMovement_service import StockMovementService
+from .warehouse_service import WarehouseService

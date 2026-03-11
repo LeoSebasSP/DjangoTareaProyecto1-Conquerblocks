@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.utils.html import format_html # Importante para la seguridad
 
 from system.models import Category, Product, StockMovement, Supplier, Warehouse, ProductWarehouses, StockMovementDetail
 

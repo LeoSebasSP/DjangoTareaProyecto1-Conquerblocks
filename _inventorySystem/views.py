@@ -1,5 +1,11 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
+from system.services import WarehouseService
 
-# Vistas generales
-def home(request):
-    return render(request, 'home.html')
+class HomeWebView(TemplateView):
+    template_name = "home.html"
+    service = WarehouseService()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['warehouses'] = self.service.getAllActive()
+        return context

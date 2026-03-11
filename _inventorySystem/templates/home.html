@@ -12,8 +12,9 @@
     <main>
         <h2>Seleccione el almacén donde desea ingresar</h2>
         <select name="warehouse_id" id="warehouse-select">
-            <option>Almacén A</option>
-            <option>Almacén B</option>
+            {% for warehouse in warehouses %}
+            <option value="{{ warehouse.id }}">{{ warehouse.name }}</option>
+            {% endfor %}
         </select>
         <button>Seleccionar Almacén</button>
     </main>

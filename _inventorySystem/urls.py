@@ -18,10 +18,14 @@ from django.contrib import admin
 from django.urls import path, include
 from debug_toolbar.toolbar import debug_toolbar_urls
 
-from .views import home
+from .views import HomeWebView
+
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
-    path('', home, name='home'),
+    path('', HomeWebView.as_view(), name='home'),
     path('', include('system.urls', namespace='system')),
     path('admin/', admin.site.urls),
-] + debug_toolbar_urls()
+    path("ckeditor5/", include('django_ckeditor_5.urls')),
+] + debug_toolbar_urls() + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

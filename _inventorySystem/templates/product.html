@@ -16,18 +16,39 @@
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>IMAGEN</th>
                     <th>NOMBRE</th>
+                    <th>DESCRIPCIÓN</th>
                     <th>CATEGORÍA</th>
                     <th>PROVEEDOR</th>
                 </tr>
             </thead>
             <tbody>
+                {% for product in products %}
                 <tr>
-                    <td>1</td>
-                    <td>Producto A</td>
-                    <td>Categoría 1</td>
-                    <td>Proveedor X</td>
+                    <td>{{ product.id }}</td>
+                    <td>
+                        {% if product.image %}
+                            <picture>
+                                <img src="{{ product.image.thumbnails.small.url }}" alt="{{ product.name }}" width="100">
+                            </picture>
+                        {% else %}
+                            <p>-</p>
+                        {% endif %}
+                    </td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.description|safe }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>{{ product.supplier }}</td>
+                    <td>
+                        {% if product.technical_sheet %}
+                            <a href="{{ product.technical_sheet.url }}" target="_blank">Ver Hoja Técnica</a>
+                        {% else %}
+                            <p>-</p>
+                        {% endif %}
+                    </td>
                 </tr>
+                {% endfor %}
             </tbody>
         </table>
     </main>
