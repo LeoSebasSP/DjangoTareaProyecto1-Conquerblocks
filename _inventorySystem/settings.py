@@ -58,6 +58,8 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 
     "debug_toolbar.middleware.DebugToolbarMiddleware",
+
+    "system.middleware.RequireSessionVarMiddleware",
 ]
 
 ROOT_URLCONF = '_inventorySystem.urls'
