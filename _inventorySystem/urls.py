@@ -18,15 +18,15 @@ from django.contrib import admin
 from django.urls import path, include
 from debug_toolbar.toolbar import debug_toolbar_urls
 
-from .views import HomeWebView, login, logout
+from .views import HomeWebView, warehouse_selection, delete_varsession
 
 from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
     path('', HomeWebView.as_view(), name='home'),
-    path('login', login, name='login'),
-    path('logout', logout, name='logout'),
+    path('warehouse-selection', warehouse_selection, name='warehouse-selection'),
+    path('delete-varsession', delete_varsession, name='delete-varsession'),
     path('', include('system.urls', namespace='system')),
     path('admin/', admin.site.urls),
     path("ckeditor5/", include('django_ckeditor_5.urls')),
